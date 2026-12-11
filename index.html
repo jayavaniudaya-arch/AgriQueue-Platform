@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#174c35">
+<title>AgriQueue | Smart Procurement</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="login" id="loginScreen">
+  <div class="login-visual"><div class="login-copy"><div class="brand">🌾 AgriQueue</div><h1 id="heroTitle">Every harvest deserves a fair turn.</h1><p id="heroDesc">Book your procurement slot. Track your token. Save your time.</p></div></div>
+  <div class="login-panel"><div class="login-card">
+    <div class="logo-mark">🌱</div><div class="eyebrow">AGRIQUEUE</div><h2 data-t="loginTitle">Farmer Login</h2><p class="muted" data-t="loginDesc">Enter your 10-digit mobile number to continue.</p>
+    <label class="field"><span data-t="mobile">Mobile number</span><div class="input-wrap"><b>+91</b><input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></div></label>
+    <button class="btn full" id="sendOtp" data-t="sendOtp">Send OTP →</button>
+    <div id="otpPanel" class="hidden"><label class="field"><span data-t="otpLabel">Enter OTP</span><input id="otp" inputmode="numeric" maxlength="6" placeholder="6-digit OTP"></label><div class="otp-note" id="otpDemo">Demo OTP: 123456</div><button class="btn full" id="verifyOtp" data-t="verify">Verify and continue</button></div>
+    <p class="note" data-t="demoNote">Demo login: use the sample OTP displayed on this screen.</p>
+  </div></div>
+</section>
+
+<div class="app" id="app">
+  <aside class="sidebar"><div class="side-brand">🌾 AgriQueue</div><div class="nav-title" data-t="workspace">WORKSPACE</div><nav class="nav">
+    <button class="active" data-view="overview" data-t="overview">⌂ Overview</button><button data-view="booking" data-t="booking">▦ Book a slot</button><button data-view="queue" data-t="queue">≋ Live queue</button><button data-view="staff">▣ Staff Entry</button><button data-view="officials">▤ Officials</button>
+  </nav><div class="side-bottom" data-t="sideNote">Smart procurement · Fair waiting · Better updates</div></aside>
+  <main class="main">
+    <header class="topbar"><div data-t="breadcrumb">Workspace / Farmer dashboard</div><div class="top-controls"><button class="voice-btn on" id="voiceToggle" type="button">🔊 <span data-t="voiceOn">Voice on</span></button><select id="language"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option></select></div></header>
+    <div class="welcome"><div><div class="eyebrow" data-t="welcomeTag">PROCUREMENT MADE SIMPLE</div><h1><span data-t="welcome">Welcome, Farmer</span> 🌱</h1><p class="muted" data-t="welcomeDesc">Plan your visit and avoid unnecessary waiting.</p></div><div class="date" id="today"></div></div>
+    <section class="panel centre"><div class="centre-info"><img src="https://images.unsplash.com/photo-1592982537447-6f2a6a0a8d3b?w=500&q=80" alt="Agricultural procurement centre"><div><strong data-t="nearest">Nearest procurement centre</strong><div class="small" data-t="centreName">Kolar Paddy Procurement Centre · Sample location</div></div></div><div class="metrics"><div><span class="small" data-t="capacity">Available capacity</span><strong>42 t</strong></div><div><span class="small" data-t="centreStatus">Centre status</span><strong style="color:#23804d" data-t="open">● Open</strong></div></div></section>
+    <section class="panel"><div class="queue-head"><div><div class="eyebrow" data-t="cropLibrary">CROP LIBRARY</div><h2 data-t="chooseCrop">Choose your crop</h2></div><span>🌿</span></div><div class="crop-grid" id="cropGrid">
+      <button class="crop selected" data-crop="Paddy"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=500&q=80" alt="Paddy field"><strong data-t="paddy">Paddy</strong></button>
+      <button class="crop" data-crop="Wheat"><img src="https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=500&q=80" alt="Wheat field"><strong data-t="wheat">Wheat</strong></button>
+      <button class="crop" data-crop="Maize"><img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?w=500&q=80" alt="Maize crop"><strong data-t="maize">Maize</strong></button>
+      <button class="crop" data-crop="Cotton"><img src="https://images.unsplash.com/photo-1595872018818-97555653a011?w=500&q=80" alt="Cotton crop"><strong data-t="cotton">Cotton</strong></button>
+    </div></section>
+
+    <section class="views active" id="view-overview">
+      <div class="hero"><div><div class="eyebrow" style="color:#c8e5d0" data-t="heroTag">YOUR FARM. YOUR TIME.</div><h2 data-t="heroHeading">Harvest more. Wait less.</h2><p data-t="heroText">Book your procurement slot before you travel. Check how many farmers are ahead of you and when your turn is expected.</p><button class="btn" data-go="booking" data-t="bookNow">Book a procurement slot →</button></div><img src="https://images.unsplash.com/photo-1592982537447-6f2a6a0a8d3b?w=700&q=80" alt="Farmer bringing harvest to procurement centre"></div>
+      <div class="grid">
+        <article class="stat"><span data-t="myToken">My token number</span><strong id="overviewToken">—</strong><small data-t="tokenStatus">Your booking token</small></article>
+        <article class="stat"><span data-t="ahead">Farmers ahead of you</span><strong id="overviewAhead">—</strong><small data-t="aheadSub">Waiting before your turn</small></article>
+        <article class="stat"><span data-t="waitTime">Estimated waiting time</span><strong id="overviewWait">—</strong><small data-t="waitSub">Approximate time</small></article>
+      </div>
+      <div class="panel" style="margin-top:20px"><div class="queue-head"><h2 data-t="liveSnapshot">Live queue snapshot</h2><span class="live">● <span data-t="sampleLive">DEMO LIVE</span></span></div><div class="small" id="overviewQueueText">Book a slot to see your queue position.</div><button class="btn" style="margin-top:16px" data-go="queue" data-t="trackQueue">Track my queue →</button></div>
+      <section class="panel" id="panchayatHelpPanel"><div class="eyebrow" data-t="panchayatTag">LOCAL SUPPORT</div><h2 data-t="panchayatHelp">Panchayat Help</h2><p class="muted" data-t="panchayatDesc">Quick access to nearby Panchayat services.</p><div class="panchayat-actions"><button class="panchayat-action" id="nearbyPanchayat" type="button"><span>📍</span><span data-t="nearbyPanchayat">Nearby Panchayat</span></button><button class="panchayat-action" id="contactPanchayat" type="button"><span>☎</span><span data-t="contactPanchayat">Contact Panchayat</span></button><button class="panchayat-action" id="directionsPanchayat" type="button"><span>🧭</span><span data-t="getDirections">Get Directions</span></button></div></section>
+    </section>
+
+    <section class="views" id="view-booking">
+      <div class="panel"><div class="eyebrow" data-t="planVisit">PLAN YOUR VISIT</div><h2 data-t="bookTitle">Book a procurement slot</h2><p class="muted" data-t="bookDesc">Choose your crop, quantity and preferred time.</p>
+        <div class="booking-layout"><form class="booking-form" id="bookingForm">
+          <label><span data-t="farmerName">Farmer name</span><input id="farmerName" type="text" autocomplete="name" required placeholder="Enter farmer name"></label>
+          <label><span data-t="village">Village / Town</span><input id="village" type="text" required placeholder="Enter your village or town"></label>
+          <label><span data-t="registeredPhone">Registered mobile number</span><input id="bookingPhone" type="tel" readonly></label>
+          <label><span data-t="chooseCentre">Choose procurement centre</span><select id="centreSelect" required></select></label>
+          <label><span data-t="cropType">Crop type</span><select id="cropSelect"><option value="Paddy">Paddy</option><option value="Wheat">Wheat</option><option value="Maize">Maize</option><option value="Cotton">Cotton</option></select></label>
+          <label><span data-t="quantity">Approximate quantity (tonnes)</span><input id="quantity" type="number" min=".1" max="42" step=".1" value="1" required></label>
+          <label><span data-t="date">Preferred date</span><input id="date" type="date" required></label>
+          <label><span data-t="time">Preferred time slot</span><select id="slot"><option>10:30 AM – 11:30 AM</option><option>11:30 AM – 12:30 PM</option><option>02:00 PM – 03:00 PM</option><option>03:00 PM – 04:00 PM</option></select></label>
+          <button class="btn full" type="submit" data-t="confirmBooking">Confirm booking</button>
+        </form><div><img class="booking-image" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=85" alt="Green agricultural field"><div class="wait-card" data-t="bookingTip">After booking, your token, queue position and estimated waiting time will appear here.</div></div></div>
+        <div class="confirmation-panel hidden" id="confirmation"><h2 data-t="bookingConfirmed">Booking confirmed!</h2><strong style="font-size:26px;color:var(--green)" id="newToken"></strong><p id="bookingSummary"></p><p id="bookingEstimate" class="otp-note"></p><div class="confirmation-queue"><div class="queue-box"><strong id="confirmAhead">—</strong><span id="confirmAheadLabel">Farmers ahead of you</span></div><div class="queue-box"><strong id="confirmWait">—</strong><span id="confirmWaitLabel">Estimated waiting time</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="views" id="view-queue">
+      <div class="panel"><div class="queue-head"><div><div class="eyebrow" data-t="liveStatus">LIVE PROCUREMENT STATUS</div><h2 data-t="yourQueue">Your queue position</h2></div><span class="live">● <span data-t="updating">DEMO STATUS</span></span></div>
+        <p class="muted" id="queueIntro" data-t="queueIntro">Your queue details will appear after booking.</p>
+        <div class="queue-numbers"><div class="queue-box"><strong id="aheadCount">—</strong><span data-t="ahead">Farmers ahead of you</span></div><div class="queue-box"><strong id="behindCount">—</strong><span data-t="behind">Farmers behind you</span></div><div class="queue-box"><strong id="totalCount">—</strong><span data-t="totalWaiting">Total farmers waiting</span></div></div>
+        <div class="small" data-t="queueProgress">Queue progress</div><div class="progress"><i id="progressBar"></i></div>
+        <div class="wait-card"><strong data-t="estimatedTurn">Estimated time for your turn</strong><div style="font-size:26px;font-weight:800;color:#8a5418" id="queueWait">—</div><div id="queueExplain"></div></div>
+      </div>
+      <div class="panel"><div class="queue-head"><div><div class="eyebrow">FARMER-BY-FARMER TRACKING</div><h2>Farmers ahead of you</h2></div><span class="live">● Sample queue</span></div><p class="muted">See who is waiting before your turn, what they are doing at the centre and the estimated time for each farmer.</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Queue</th><th>Farmer name</th><th>Crop / Quantity</th><th>Current activity</th><th>Estimated service time</th><th>Status</th></tr></thead><tbody id="queuePeople"><tr><td colspan="6">Book a slot to view the farmer-wise queue.</td></tr></tbody></table></div><p class="small" id="queuePeopleNote">Each farmer is allotted an estimated 5 minutes in this demo. Actual time may vary.</p></div>
+      <div class="panel"><h2 data-t="howCalculated">How is waiting time calculated?</h2><p class="muted" data-t="calculationNote">This prototype estimates 5 minutes per farmer ahead of you. Actual waiting time depends on centre speed, crop checks and the live queue. The displayed queue numbers are sample data until connected to a real-time server.</p></div>
+    </section>
+
+    <section class="views" id="view-staff">
+      <div class="panel"><div class="eyebrow">STAFF WORKSPACE</div><h2>Quantity & Quality Entry</h2><p class="muted">Record the crop quantity received and its quality after inspection.</p>
+        <form class="feature-form feature-grid" id="staffForm">
+          <label>Farmer / Token number<input id="staffToken" required placeholder="Example: AQ-0249"></label>
+          <label>Crop type<select id="staffCrop"><option>Paddy</option><option>Wheat</option><option>Maize</option><option>Cotton</option></select></label>
+          <label>Received quantity (tonnes)<input id="staffQuantity" type="number" min="0.1" step="0.1" required placeholder="Enter quantity"></label>
+          <label>Quality grade<select id="staffQuality"><option value="Grade A">Grade A – Good</option><option value="Grade B">Grade B – Average</option><option value="Grade C">Grade C – Needs review</option></select></label>
+          <label>Moisture level (%)<input id="staffMoisture" type="number" min="0" max="100" step="0.1" placeholder="Optional"></label>
+          <label>Inspection remarks<input id="staffRemarks" placeholder="Optional remarks"></label>
+          <div><button class="btn" type="submit">Save quality & quantity</button></div>
+        </form>
+      </div>
+      <div class="panel"><div class="queue-head"><h2>Procurement Records</h2><span class="live">● DEMO DATA</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>Token</th><th>Crop</th><th>Quantity</th><th>Quality</th><th>Remarks</th></tr></thead><tbody id="staffRecords"><tr><td colspan="5" class="small">No staff entries yet.</td></tr></tbody></table></div></div>
+      <div class="panel"><div class="eyebrow">PANCHAYAT DESK</div><h2>Assisted Farmer Registration</h2><p class="muted">Panchayat officers can help farmers who need assistance booking a procurement slot.</p>
+        <form class="feature-form feature-grid" id="assistedForm">
+          <label>Farmer name<input id="assistName" required placeholder="Farmer name"></label><label>Mobile number<input id="assistPhone" type="tel" maxlength="10" required placeholder="10-digit mobile number"></label>
+          <label>Village<input id="assistVillage" required placeholder="Village / Town"></label><label>Crop<select id="assistCrop"><option>Paddy</option><option>Wheat</option><option>Maize</option><option>Cotton</option></select></label>
+          <label>Estimated quantity (tonnes)<input id="assistQuantity" type="number" min="0.1" step="0.1" value="1" required></label><label>Preferred date<input id="assistDate" type="date" required></label>
+          <div><button class="btn" type="submit">Register farmer</button></div>
+        </form><div id="assistResult" class="otp-note hidden"></div>
+      </div>
+    </section>
+
+    <section class="views" id="view-officials">
+      <div class="hero"><div><div class="eyebrow" style="color:#c8e5d0">OFFICIAL MONITORING</div><h2>Procurement Monitoring Dashboard</h2><p>View sample centre activity, farmer queue, procurement records and payment progress.</p></div><div style="font-size:64px">📊</div></div>
+      <div class="grid">
+        <article class="stat"><span>Total bookings</span><strong id="officialBookings">0</strong><small>Demo session</small></article>
+        <article class="stat"><span>Quantity recorded</span><strong id="officialQuantity">0 t</strong><small>Staff entries</small></article>
+        <article class="stat"><span>Payments pending</span><strong id="officialPending">0</strong><small>Sample payment status</small></article>
+      </div>
+      <div class="panel"><h2>Queue, Estimated Amount & Payment Status</h2><p class="muted">Estimated amount is a demo calculation using sample crop rates. Final amount must be confirmed by the procurement centre.</p><div class="table-wrap"><table class="data-table"><thead><tr><th>Token</th><th>Farmer</th><th>Queue position</th><th>Estimated amount</th><th>Payment status</th><th>Action</th></tr></thead><tbody id="officialRecords"><tr><td colspan="6">No bookings in this demo session yet.</td></tr></tbody></table></div></div>
+      <div class="panel"><h2>SMS & IVRS Alert Centre</h2><p class="muted">Demo alert preview. Actual SMS or automated voice calls require an SMS/IVR provider and a secure backend.</p><div class="feature-grid"><label class="field">Choose alert type<select id="alertType"><option>Booking confirmation SMS</option><option>Queue position update SMS</option><option>IVRS voice call reminder</option><option>Payment status alert</option></select></label><label class="field">Farmer mobile number<input id="alertPhone" type="tel" maxlength="10" placeholder="10-digit mobile number"></label></div><button class="btn" id="sendDemoAlert" type="button">Preview demo alert</button><div id="alertLog" aria-live="polite"></div></div>
+      
+    </section>
+    <div class="toast" id="toast"></div>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
